@@ -1,0 +1,18 @@
+#In this lab, we are going to demonstrate how tcpdump, a very popular packet sniffer can be used to
+monitor different types of traffic on network interfaces.
+
+sudo tcpdump -i docker0 -v
+
+ping 172.17.0.2
+
+nmap -p 22 172.17.0.2
+
+sudo tcpdump -i docker0 -v dst port 80
+
+sudo tcpdump -i docker0 -v host 172.17.0.2
+
+sudo tcpdump -i docker0 -v icmp
+
+sudo tcpdump -r tcpdump/capture.pcap -v icmp and src host 172.17.0.2
+
+sudo tcpdump -r tcpdump/capture.pcap -v udp and dst port 53 and src host 172.17.0.1 and dst host 172.17.0.2
